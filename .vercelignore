@@ -7,3 +7,7 @@
 /DESIGN.md
 /README.md
 /.playwright-cli/
+/dist/
+/.astro/
+/.env
+/.env.*
