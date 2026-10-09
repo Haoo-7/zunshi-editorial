@@ -1,0 +1,56 @@
+[
+  {
+    "source": "interviews/何龙老师采访录音整理（q&a）(1).docx",
+    "sha256": "90bd0a1452abfe33c94e6a4e54d497bad31656e325a6870f5685c594b89059e5",
+    "decision": "published: 问答整理稿全部；段落37删除微信转交的联络安排",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/何龙老师采访录音转写(1).docx",
+    "sha256": "27c16078b0ad1f0c8ee4fb02573d3de69d241638e879c36170d09db456674666",
+    "decision": "reference only: 与何龙问答整理稿对应的录音转写，原文件不公开",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/刘立才口述史采访录音转写(1).docx",
+    "sha256": "23e3ee5d045c010f7a454568b46e462ad26cd878a79f6f675ac61f92063cbaed",
+    "decision": "reference only: 与刘立才整理稿对应的录音转写，原文件不公开",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/尊师节口述史访谈记录-刘立才 (1)(1).docx",
+    "sha256": "90f1c017f12d7f8c1c25829200c53d8ffb80351ff0b9775a80ad5f7b846bde3e",
+    "decision": "published: 问答段落26–73；前部概述同内容不重复；刘立才回忆文章另有备份，未重复合并为访谈",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/教师节口述史.docx",
+    "sha256": "0456b5ccd79520dabbe22ac347312e8e0d25ae7437c4415f45cbc5a1577b591a",
+    "decision": "published excerpts: 蒙雅森报道、李琳回忆文章、卜群相关报道；其余既有朱川/陈锐军节选保留原页面，不重复全文上传汇编",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/李世云老师口述史采访转译(1).docx",
+    "sha256": "200fbe7d8960a79b715f58f16f25bd399e801ef386ba4fa4dd1ad3342e0ec69c",
+    "decision": "published: 主题选编；保留段落0–15、19–47、49–74、91–97、105–114；其余为私人/入学轶事、离题旅行或职业讨论及结语",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/李世云老师口述史采访转译原始版本(1).docx",
+    "sha256": "0ea0e1d5653fe1b26a6dd7df5aa8757ed34b37ab50c64557efddb359f043ed8c",
+    "decision": "reference only: 同次访谈的原始版本，不重复发布",
+    "originalPublished": false
+  },
+  {
+    "source": "interviews/陈锐军谈尊师节访谈稿(1).docx",
+    "sha256": "5542f4b8eab7f24cdd6db359d7bc8b9037ab354f03c2c7813b8ab39f16f92165",
+    "decision": "published: 全部正文与答问；段落66为答问标记，改为章节标题",
+    "originalPublished": false
+  },
+  {
+    "source": "教师节口述史.docx",
+    "sha256": "0456b5ccd79520dabbe22ac347312e8e0d25ae7437c4415f45cbc5a1577b591a",
+    "decision": "published excerpts: 蒙雅森报道、李琳回忆文章、卜群相关报道；其余既有朱川/陈锐军节选保留原页面，不重复全文上传汇编",
+    "originalPublished": false
+  }
+]

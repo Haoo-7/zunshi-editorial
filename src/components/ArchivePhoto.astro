@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  file: string;
+  alt: string;
+  caption?: string;
+  id?: string;
+  class?: string;
+  eager?: boolean;
+  thumbnail?: boolean;
+}
+const { file, alt, caption, id, class: className, eager = false, thumbnail = false } = Astro.props;
+---
+<figure class:list={['archive-photo', className]}>
+  <button class="photo-button" data-archive={file} aria-label={`查看大图：${alt}`}>
+    <img src={`/archive/${thumbnail ? 'thumbs/' : ''}${file}`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="photo-expand"><Icon name="arrows-out" /></span>
+  </button>
+  {(caption || id) && <figcaption><span>{caption || alt}</span>{id && <span class="archive-number">{id}</span>}</figcaption>}
+</figure>

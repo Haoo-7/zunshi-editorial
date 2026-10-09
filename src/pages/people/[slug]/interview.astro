@@ -1,0 +1,17 @@
+---
+import InterviewArticle from '../../../components/InterviewArticle.astro';
+import interviews from '../../../data/interviews.json';
+import { people } from '../../../data/people';
+
+export function getStaticPaths() {
+  return [{
+    params: { slug: 'chen-ruijun' },
+    props: {
+      article: interviews.find((article) => article.slug === 'chen-ruijun')!,
+      person: people.find((person) => person.slug === 'chen-ruijun')!,
+    },
+  }];
+}
+const { person, article } = Astro.props;
+---
+<InterviewArticle person={person} article={article} />

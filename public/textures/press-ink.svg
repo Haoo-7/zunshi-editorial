@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <filter id="ink" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".82 .62" numOctaves="2" seed="31" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .98 0 0 0 0 .98 0 0 0 0 .97 0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncA type="table" tableValues="0 0 0 0 0 .10 .48 .74"/>
+    </feComponentTransfer>
+  </filter>
+  <path fill="white" filter="url(#ink)" d="M0 0h192v192H0z"/>
+  <g fill="#fafaf7" opacity=".55">
+    <path d="M17 29h1.4v.7H17zM83 11h.7v1.3H83zM143 37h1.8v.6H143zM53 79h1.2v.8H53zM117 91h.8v1.5H117zM169 126h1.6v.7H169zM26 147h.8v1.1H26zM74 173h1.7v.6H74zM137 157h1.1v.8H137z"/>
+  </g>
+</svg>

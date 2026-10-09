@@ -1,0 +1,8 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = '' } = Astro.props;
+---
+<i class:list={['ph', `ph-${name}`, className]} aria-hidden="true"></i>

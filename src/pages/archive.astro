@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
+import Icon from '../components/Icon.astro';
+import { allArchiveItems as allItems, archivePageCount, stageNames } from '../data/archive';
+---
+<Base title="实物档案">
+  <header class="page-heading"><p class="breadcrumb"><a href="/">首页</a> / 实物档案</p><h1>每一张纸，<br />都是一个现场。</h1><div class="page-intro"><p>请柬、手稿、信件与报纸。<br />那些被认真留下的痕迹。</p><span class="annotation">{allItems.length} 件档案 · {archivePageCount} 张影像</span></div></header>
+  <section class="archive-browser" aria-label="档案检索">
+    <div class="archive-toolbar">
+      <div class="archive-search"><Icon name="magnifying-glass" /><label class="sr-only" for="archive-search">搜索档案名称、编号或说明</label><input id="archive-search" type="search" placeholder="搜索名称、编号或内容" autocomplete="off" /><button id="clear-search" class="icon-button" aria-label="清空搜索" title="清空搜索" hidden><Icon name="x" /></button></div>
+      <label class="archive-stage-select">阶段<select id="archive-stage"><option value="all">全部阶段</option>{Object.entries(stageNames).map(([value, name]) => <option value={value}>{name}</option>)}</select><Icon name="caret-down" /></label>
+      <span class="result-count" id="result-count" aria-live="polite">{allItems.length} 件档案</span>
+    </div>
+    <div class="archive-grid">{allItems.map((item, i) => <article class="archive-entry" data-stage={item.stage} data-search={`${item.id} ${item.title} ${item.caption} ${item.note || ''}`}><div class="archive-entry-top"><span>{item.id}</span><span>{stageNames[item.stage]} · {item.pages?.length || 1} 张</span></div><ArchivePhoto file={item.file} alt={item.title} eager={i < 4} thumbnail /><h2><button data-archive={item.file}>{item.title}<Icon name="arrow-up-right" /></button></h2><p>{item.caption}</p>{item.note && <p class="archive-note">{item.note}</p>}</article>)}</div>
+    <div class="empty-state" id="archive-empty" hidden><Icon name="magnifying-glass" /><h2>没有找到这份档案</h2><p>换一个关键词，或看看其他阶段。</p><button class="text-link" id="reset-filters">查看全部档案 <Icon name="arrow-right" /></button></div>
+  </section>
+  <script>
+    import '../scripts/archive-filter';
+  </script>
+</Base>

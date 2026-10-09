@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import ArchivePhoto from './ArchivePhoto.astro';
+import { people, type Person } from '../data/people';
+import { allArchiveItems } from '../data/archive';
+import interviews from '../data/interviews.json';
+
+interface Props {
+  person: Person;
+  article: (typeof interviews)[number];
+}
+const { person, article } = Astro.props;
+const related = article.archiveFiles.map((file) => allArchiveItems.find((item) => item.file === file)).filter((item) => item !== undefined);
+const others = people.filter((p) => p.status === 'ready' && p.slug !== person.slug);
+const isSpeaker = (text: string) => /^[\u4e00-\u9fff]{2,4}\s+\d{2}[：:]/u.test(text);
+---
+<Base title={`人物 · ${person.name} · ${article.kind}`} description={article.intro}>
+  <header class="person-hero">
+    <p class="breadcrumbs"><a href="/">首页</a> / <a href="/people/">人物口述</a> / {person.name}</p>
+    <p class="meta">{article.kind}</p>
+    <h1 class="person-name">{person.name}</h1>
+    <p class="person-role">{person.role}</p>
+    <p class="person-summary">{article.intro}</p>
+  </header>
+  <div class="interview-layout">
+    <aside class="interview-index" aria-label="本篇目录">
+      <p class="meta">本篇目录</p>
+      <nav>{article.sections.map((section, index) => <a href={`#${section.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{section.title}</a>)}</nav>
+      <a class="text-link" href={`/story/#${article.storySlug}`}>历史主线 <Icon name="arrow-up-right" /></a>
+    </aside>
+    <article class="prose interview-prose">
+      <h2 class="interview-title">{article.title}</h2>
+      <div class="interview-source">
+        <p>{article.source}</p>
+        <p>{article.metadata}</p>
+        <p>{article.note}</p>
+        {person.slug === 'chen-ruijun' && <a class="text-link" href="/people/chen-ruijun/">回忆节选：《从尊师节到教师节》 <Icon name="arrow-right" /></a>}
+      </div>
+      {article.sections.map((section) => <section id={section.id}>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map((text) => <p class:list={{ 'interview-question': text.startsWith('问：'), 'interview-speaker': isSpeaker(text) }}>{text}</p>)}
+      </section>)}
+    </article>
+  </div>
+  {related.length > 0 && <section class="interview-archives" aria-label="相关档案">
+    <h2>相关档案</h2>
+    <div>{related.map((item) => <ArchivePhoto file={item.file} alt={item.title} caption={item.title} id={item.id} thumbnail />)}</div>
+  </section>}
+  <nav class="interview-others" aria-label="继续阅读人物">
+    <h2>其他讲述</h2>
+    <div>{others.map((p) => <a class="text-link" href={`/people/${p.slug}/`}>{p.name} <Icon name="arrow-up-right" /></a>)}</div>
+  </nav>
+</Base>

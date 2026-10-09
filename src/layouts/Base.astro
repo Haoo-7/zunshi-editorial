@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/noto-serif-sc';
+import '@phosphor-icons/web/regular';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import ArchiveViewer from '../components/ArchiveViewer.astro';
+import { ClientRouter } from 'astro:transitions';
+interface Props {
+  title: string;
+  description?: string;
+  home?: boolean;
+}
+const { title, description = '从一份倡议书，到一段集体记忆。走进暨南学子倡议尊师节的历史，阅读亲历者口述与实物档案。', home = false } = Astro.props;
+const path = Astro.url.pathname;
+const issue = path === '/' ? 'home' : path.startsWith('/story') ? 'story' : path.startsWith('/people') ? 'people' : path.startsWith('/archive') ? 'archive' : path.startsWith('/about') ? 'about' : 'not-found';
+const issueLabels = {
+  home: '总刊',
+  story: '历史主线',
+  people: '人物口述',
+  archive: '实物档案',
+  about: '关于项目',
+  'not-found': '未找到',
+} as const;
+const issueLabel = issueLabels[issue];
+const magazineTransition = {
+  forwards: {
+    old: { name: 'magazine-forward-old', duration: '760ms', easing: 'linear', fillMode: 'both' },
+    new: { name: 'magazine-forward-new', duration: '760ms', easing: 'cubic-bezier(.22,.61,.36,1)', fillMode: 'both' },
+  },
+  backwards: {
+    old: { name: 'magazine-backward-old', duration: '680ms', easing: 'cubic-bezier(.45,0,.75,.55)', fillMode: 'both' },
+    new: { name: 'magazine-backward-new', duration: '680ms', easing: 'linear', fillMode: 'both' },
+  },
+} as const;
+const links = [
+  { href: '/story/', text: '历史主线' },
+  { href: '/people/', text: '人物口述' },
+  { href: '/archive/', text: '实物档案' },
+  { href: '/about/', text: '关于项目' },
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fafaf7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{home ? '尊师纪事 · 从暨南园，走向全国' : `${title} · 尊师纪事`}</title>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body id="top" class:list={{ 'is-home': home }}>
+    <a class="skip-link" href="#main">跳至正文</a>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+    <div class="paper" data-issue={issue} transition:name="issue-paper" transition:animate={magazineTransition}>
+      <header class:list={['masthead', { 'masthead-compact': !home }]}>
+        <div class="issue-line"><span><b class="issue-marker">{issueLabel}</b>暨南大学 · 尊师节口述史</span><span>1983—1985</span></div>
+        <div class="masthead-body">
+          {home ? <h1 class="masthead-name">尊师纪事</h1> : <a class="masthead-name" href="/">尊师纪事</a>}
+          <div class="edition-note"><span>从尊师节</span><span>到教师节</span><b>口述史特辑</b></div>
+        </div>
+      </header>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="/" class="nav-home" aria-label="尊师纪事首页"><span>尊师纪事</span><Icon name="house-simple" /></a>
+        <div class="nav-links">{links.map((link) => <a href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>{link.text}<Icon name="arrow-up-right" /></a>)}</div>
+        <span class="nav-date">1983—1985</span>
+      </nav>
+      <main id="main"><slot /></main>
+      <footer class="colophon">
+        <a href="/" class="footer-title">尊师纪事<span>暨南大学 · 尊师节口述史</span></a>
+        <p>留住讲述，<br />让记忆继续发生。</p>
+        <div class="footer-links"><a href="/about/">关于与致谢 <Icon name="arrow-up-right" /></a><a href="#top" data-back-top>回到页首 <Icon name="arrow-up" /></a></div>
+      </footer>
+    </div>
+    <ArchiveViewer />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

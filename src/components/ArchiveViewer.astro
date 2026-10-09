@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { allArchiveItems, stageNames } from '../data/archive';
+const items = allArchiveItems.map((item) => ({
+  ...item,
+  stageName: stageNames[item.stage],
+}));
+---
+<dialog id="archive-viewer" class="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+  <div class="viewer-header">
+    <span id="viewer-id" class="archive-number"></span>
+    <div class="viewer-tools">
+      <button class="icon-button" id="viewer-zoom" aria-label="放大图片" title="放大图片" aria-pressed="false"><Icon name="magnifying-glass-plus" /></button>
+      <a class="icon-button" id="viewer-original" href="/archive/" target="_blank" rel="noopener" aria-label="打开原图" title="打开原图"><Icon name="arrow-square-out" /></a>
+      <button class="icon-button" id="viewer-close" aria-label="关闭大图" title="关闭大图"><Icon name="x" /></button>
+    </div>
+  </div>
+  <div class="viewer-image-area" id="viewer-image-area">
+    <!-- The active archive source is assigned before showModal(). -->
+    <img id="viewer-image" alt="" />
+  </div>
+  <div class="viewer-pages" id="viewer-pages" aria-label="本件档案影像">
+    <button class="icon-button" id="viewer-page-prev" aria-label="本件上一张" title="本件上一张"><Icon name="caret-left" /></button>
+    <label><span class="sr-only">选择本件影像</span><select id="viewer-page-select"></select></label>
+    <button class="icon-button" id="viewer-page-next" aria-label="本件下一张" title="本件下一张"><Icon name="caret-right" /></button>
+  </div>
+  <div class="viewer-footer">
+    <div class="viewer-copy">
+      <p id="viewer-stage" class="meta"></p>
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-caption"></p>
+      <p id="viewer-source" class="meta"></p>
+      <p id="viewer-note" class="archive-note"></p>
+      <a id="viewer-story" class="text-link" href="/story/">回到历史主线 <Icon name="arrow-up-right" /></a>
+    </div>
+    <div class="viewer-pagination">
+      <button class="icon-button" id="viewer-prev" aria-label="上一件档案" title="上一件档案"><Icon name="arrow-left" /></button>
+      <span id="viewer-count" aria-live="polite"></span>
+      <button class="icon-button" id="viewer-next" aria-label="下一件档案" title="下一件档案"><Icon name="arrow-right" /></button>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="archive-data" set:html={JSON.stringify(items).replace(/</g, '\\u003c')} />
+<script>
+  import '../scripts/archive-viewer';
+</script>

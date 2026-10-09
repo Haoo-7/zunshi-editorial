@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
+import Icon from '../components/Icon.astro';
+import { timeline } from '../data/timeline';
+const keyEvents = timeline.filter((item) => ['speech', 'festival-520', 'cycling', 'beijing', 'guangming', 'law-1985'].includes(item.slug));
+---
+<Base title="首页" home>
+  <section class="cover" aria-label="从暨南园，走向全国">
+    <div class="cover-art">
+      <span class="cover-glyph" aria-hidden="true">师</span>
+      <span class="cover-year" aria-hidden="true">1984</span>
+      <button class="cover-photo" data-archive="sup-11.jpg" aria-label="查看宣传队队员合影">
+        <img src="/archive/sup-11.jpg" width="1600" height="1199" alt="林荫道前的宣传队队员合影" fetchpriority="high" />
+        <span class="cover-photo-label">宣传队队员合影 <Icon name="arrows-out" /></span>
+      </button>
+      <span class="cover-margin">一群年轻人 · 一份倡议 · 一段历史</span>
+    </div>
+    <div class="cover-caption"><span>档案里的青春，正在此刻展开。</span><a href="#initiative">从一份倡议书开始 <Icon name="arrow-down" /></a></div>
+    <div class="cover-heading"><h2>从暨南园，<br class="mobile-break" />走向全国。</h2><p>1983—1985年<br />暨南学子倡议「尊师节」的故事</p></div>
+  </section>
+
+  <div class="edition-body">
+    <section id="initiative" class="chapter initiative">
+      <aside class="chapter-margin"><span class="chapter-index">一</span><span>倡议</span><span class="margin-year">1983—1984</span></aside>
+      <div class="chapter-content">
+        <div class="initiative-grid">
+          <div class="opening-copy">
+            <p class="annotation">一张纸的起点</p>
+            <h2>一笔一划，<br />写向全国。</h2>
+            <p class="lead">“树尊师之风，立尊师之节。”</p>
+            <p>一句倡议，在纸页上反复落笔；一场行动，从暨南园开始。</p>
+            <p>1983年，朱川在暨南大学的演讲比赛上提出设立“尊师节”的倡议。随后，一群志同道合的同学成立促进会，查资料、做调查、写信，把校园里的想法带向更远的地方。</p>
+            <a class="text-link" href="/story/#speech">读这段历史 <Icon name="arrow-up-right" /></a>
+            <div class="editor-note"><span>执笔人的回忆</span><p>“要是没有那股子热情，<br />就没有这份倡议书。”</p><a href="/people/chen-ruijun/">陈锐军 <Icon name="arrow-up-right" /></a></div>
+          </div>
+          <div class="manuscript">
+            <span class="proof-mark" aria-hidden="true"></span>
+            <ArchivePhoto file="089-1.jpg" alt="《树尊师之风，立尊师之节》倡议书手稿" caption="倡议书手稿与审批批注" id="#089" />
+            <p class="manuscript-note">笔迹、修改与折痕，<br />都留在了这张纸上。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="north" class="chapter north">
+      <aside class="chapter-margin"><span class="chapter-index">二</span><span>北上</span><span class="margin-year">1984.07</span></aside>
+      <div class="chapter-content">
+        <div class="chapter-heading"><h2>把倡议书，<br />带到更远的地方。</h2><a class="text-link" href="/story/#cycling">1984年7月18日 <Icon name="arrow-up-right" /></a></div>
+        <div class="north-grid">
+          <div class="north-main">
+            <ArchivePhoto file="sup-7-4.jpg" alt="宣传途中，队员与与会代表交流" caption="座谈会上的交流" id="项目档案" />
+            <div class="newspaper-columns">
+              <p>暨大图书馆前，600多名师生送行。12名队员兵分两路：5人骑自行车沿京广线北上，朱川、卜群等7人乘火车先行打前站。</p>
+              <p>从广州出发，经过沿途的座谈、访问与宣传，倡议书被递到更多人手中。1984年8月，几路队伍在北京会合。</p>
+            </div>
+          </div>
+          <aside class="ticket-column">
+            <p class="annotation">北上的行迹</p>
+            <ArchivePhoto file="091-104.jpg" alt="北上宣传队部分火车票" caption="前站与后勤队员留下的火车票" id="#091–#104" />
+            <p>广州、安阳、北京、上海……<br />小小票根，留下了奔走的印记。</p>
+            <a href="/archive/?stage=north" class="text-link">沿途的实物 <Icon name="arrow-up-right" /></a>
+          </aside>
+        </div>
+        <blockquote class="big-quote"><span>“宁可少带水、少带干粮，</span><br /><span>也要带够<mark>倡议书</mark>。”</span><cite>北上宣传队的“内规” · 据项目整理材料</cite></blockquote>
+      </div>
+    </section>
+
+    <section id="history" class="chapter chronology">
+      <aside class="chapter-margin"><span class="chapter-index">三</span><span>回响</span><span class="margin-year">1983—1985</span></aside>
+      <div class="chapter-content">
+        <div class="chapter-heading"><h2>从一场演讲，<br />到一个节日。</h2><a class="text-link" href="/story/">完整历史主线 <Icon name="arrow-up-right" /></a></div>
+        <div class="chronology-grid">
+          <ol class="event-list">{keyEvents.map((event) => <li><a href={`/story/#${event.slug}`}><time>{event.date}</time><h3>{event.title}</h3><Icon name="arrow-up-right" /></a></li>)}</ol>
+          <div class="newspaper-evidence">
+            <ArchivePhoto file="139-1.jpg" alt="《光明日报》1984年12月10日头版" caption="1984年12月10日，《光明日报》头版" id="#139" />
+            <p class="annotation">倡议，出现在了报纸上。</p>
+          </div>
+        </div>
+        <div class="year-conclusion"><span>1985</span><div><h3>教师节正式确立</h3><p>1月21日，全国人大常委会通过关于建立教师节的议案，决定每年9月10日为教师节。</p><a href="/story/#law-1985" class="text-link">读这一刻 <Icon name="arrow-up-right" /></a></div></div>
+      </div>
+    </section>
+
+    <section id="voices" class="chapter voices">
+      <aside class="chapter-margin"><span class="chapter-index">四</span><span>讲述</span><span class="margin-year">亲历者口述</span></aside>
+      <div class="chapter-content">
+        <div class="chapter-heading"><h2>那些年，<br />他们这样记得。</h2><a class="text-link" href="/people/">人物口述 <Icon name="arrow-up-right" /></a></div>
+        <div class="voice-columns">
+          <a class="voice-article" href="/people/zhu-chuan/"><span class="meta">倡议发起人 / 国际金融系1981级</span><h3>朱川<Icon name="arrow-up-right" /></h3><p class="voice-quote">“振兴中华必须振兴教育，而振兴教育则首先要提高教师地位。”</p><span class="text-link">阅读口述节选</span></a>
+          <a class="voice-article" href="/people/chen-ruijun/"><span class="meta">倡议书执笔人 / 中文系1982级</span><h3>陈锐军<Icon name="arrow-up-right" /></h3><p class="voice-quote">“理所当然地，我就成了尊师节促进会的笔杆子。”</p><span class="text-link">阅读口述节选</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="chapter collection">
+      <aside class="chapter-margin"><span class="chapter-index">五</span><span>留存</span><span class="margin-year">实物档案</span></aside>
+      <div class="chapter-content">
+        <div class="chapter-heading"><h2>纸会泛黄。<br />记忆仍有回声。</h2><a class="text-link" href="/archive/">翻阅全部档案 <Icon name="arrow-up-right" /></a></div>
+        <div class="collection-strip">
+          <ArchivePhoto file="059-1.jpg" alt="1984年5月20日尊师节倡议活动请柬" caption="一张请柬" id="#059" />
+          <ArchivePhoto file="122-1-1.jpg" alt="北上宣传队骑行规划草图" caption="一份骑行规划" id="#122-1" />
+          <ArchivePhoto file="136-1.jpg" alt="《暨南大学》校刊教师节专刊" caption="一期教师节专刊" id="#136" />
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

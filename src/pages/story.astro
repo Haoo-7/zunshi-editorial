@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ArchivePhoto from '../components/ArchivePhoto.astro';
+import { timeline } from '../data/timeline';
+import { allArchiveItems } from '../data/archive';
+---
+<Base title="历史主线">
+  <header class="page-heading"><p class="breadcrumb"><a href="/">首页</a> / 历史主线</p><h1>从一场演讲，<br />到一个节日。</h1><div class="page-intro"><p>1983—1985<br />沿着倡议、北上与回响，读这段历史。</p><span class="annotation">一段由学生发起的行动</span></div></header>
+  <div class="story-layout">
+    <aside class="story-index" aria-label="历史章节"><p>本篇目录</p><nav>{timeline.map((event, i) => <a href={`#${event.slug}`}><span>{String(i + 1).padStart(2, '0')}</span>{event.date}</a>)}</nav><a class="text-link" href="/archive/">实物档案 <Icon name="arrow-up-right" /></a></aside>
+    <div class="story-articles">
+      {timeline.map((event, i) => {
+        const related = allArchiveItems.filter((item) => item.storySlug === event.slug).slice(0, 3);
+        return <article class="story-event" id={event.slug} data-reading-section>
+          <div class="event-dateline"><span>{String(i + 1).padStart(2, '0')}</span><time>{event.date}</time></div>
+          <h2>{event.title}</h2>
+          <p>{event.body}</p>
+          {event.note && <aside class="editor-note">{event.note}</aside>}
+          {event.image && <ArchivePhoto file={event.image.replace('/archive/', '')} alt={event.imageCaption || event.title} caption={event.imageCaption} />}
+          {related.length > 0 && <div class="related-archives"><span class="meta">相关档案</span>{related.map((item) => <button data-archive={item.file}>{item.id} · {item.title}<Icon name="arrow-up-right" /></button>)}<a class="text-link" href={`/archive/?stage=${related[0].stage}`}>本阶段全部档案 <Icon name="arrow-right" /></a></div>}
+        </article>;
+      })}
+      <div class="reading-next"><span class="annotation">历史之外，还有讲述。</span><a href="/people/">听亲历者的回忆 <Icon name="arrow-right" /></a></div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,22 @@
+{
+  "name": "zunshi-editorial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "尊师纪事 · 连续报刊独立版本",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-sc": "^5.2.0",
+    "@phosphor-icons/web": "^2.1.2",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^5.9.3"
+  }
+}
